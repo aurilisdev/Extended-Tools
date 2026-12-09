@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "extendedtools:pickaxetin"
-        },
-        "D": {
-            "item": "extendedtools:shoveltin"
-        },
-        "U": {
-            "item": "extendedtools:axetin"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "extendedtools:pickaxetin",
+        "D": "extendedtools:shoveltin",
+        "U": "extendedtools:axetin",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxeltin",

@@ -66,14 +66,16 @@ runs {
 
     }
 
-    data {
-
+    // 1.21.4: NeoGradle no longer knows a run type called 'data' ("The run type 'data' was not
+    // found"), and net.minecraft.client.data.Main no longer accepts --existing-mod either. This
+    // mod has no datagen providers at all, so the run is only kept as the standard clientData
+    // shell the other ports use; it would generate nothing even if invoked.
+    clientData {
         arguments.addAll(
                 '--mod', project.mod_id,
                 '--all',
                 '--output', file('src/generated/resources/').getAbsolutePath(),
-                '--existing', file('src/main/resources/').getAbsolutePath(),
-                '--existing-mod', 'electrodynamics'
+                '--existing', file('src/main/resources/').getAbsolutePath()
         )
 
     }
@@ -148,6 +150,8 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    // javac stops after 100 errors by default; a full port sweep needs all of them.
+    options.compilerArgs.addAll(['-Xmaxerrs', '10000'])
 }
 
 idea {

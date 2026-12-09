@@ -6,12 +6,8 @@
         " /"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/steel"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/steel",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:axesteel",

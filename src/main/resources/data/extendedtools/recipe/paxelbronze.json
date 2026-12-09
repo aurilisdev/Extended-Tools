@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "extendedtools:pickaxebronze"
-        },
-        "D": {
-            "item": "extendedtools:shovelbronze"
-        },
-        "U": {
-            "item": "extendedtools:axebronze"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "extendedtools:pickaxebronze",
+        "D": "extendedtools:shovelbronze",
+        "U": "extendedtools:axebronze",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxelbronze",

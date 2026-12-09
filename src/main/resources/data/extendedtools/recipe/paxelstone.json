@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "minecraft:stone_pickaxe"
-        },
-        "D": {
-            "item": "minecraft:stone_shovel"
-        },
-        "U": {
-            "item": "minecraft:stone_axe"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "minecraft:stone_pickaxe",
+        "D": "minecraft:stone_shovel",
+        "U": "minecraft:stone_axe",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxelstone",

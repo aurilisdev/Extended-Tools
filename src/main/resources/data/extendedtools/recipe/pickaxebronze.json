@@ -6,12 +6,8 @@
         " / "
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/bronze"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/bronze",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:pickaxebronze",

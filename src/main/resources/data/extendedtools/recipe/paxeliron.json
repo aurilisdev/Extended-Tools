@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "minecraft:iron_pickaxe"
-        },
-        "D": {
-            "item": "minecraft:iron_shovel"
-        },
-        "U": {
-            "item": "minecraft:iron_axe"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "minecraft:iron_pickaxe",
+        "D": "minecraft:iron_shovel",
+        "U": "minecraft:iron_axe",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxeliron",

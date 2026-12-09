@@ -5,9 +5,7 @@
         "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/vanadium"
-        }
+        "i": "#c:ingots/vanadium"
     },
     "result": {
         "id": "extendedtools:headvanadium",

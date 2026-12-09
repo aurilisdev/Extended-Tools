@@ -10,7 +10,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -21,8 +21,17 @@ import net.neoforged.neoforge.common.ItemAbility;
 
 public class PaxelItem extends DiggerItem {
 
-    public PaxelItem(Tier tier, Properties prop) {
-	super(tier, Tags.PAXEL_BLOCKS, prop.durability(tier.getUses() * 2));
+    // 1.21.4: DiggerItem applies its ToolMaterial's durability unconditionally
+    // inside the
+    // constructor chain, so the old "2x durability" behaviour is preserved by
+    // handing the
+    // super-constructor a copy of the material with doubled durability instead of
+    // setting
+    // Properties.durability beforehand (which would be overwritten).
+    public PaxelItem(ToolMaterial tier, float attackDamageModifier, float attackSpeedModifier, Properties prop) {
+	super(new ToolMaterial(tier.incorrectBlocksForDrops(), tier.durability() * 2, tier.speed(),
+		tier.attackDamageBonus(), tier.enchantmentValue(), tier.repairItems()), Tags.PAXEL_BLOCKS,
+		attackDamageModifier, attackSpeedModifier, prop);
     }
 
     @Override
@@ -44,7 +53,8 @@ public class PaxelItem extends DiggerItem {
 		result = foundResult;
 	    } else if (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT) == Boolean.TRUE) {
 		if (!world.isClientSide) {
-		    world.levelEvent(null, 1009 /* WorldEvents.FIRE_EXTINGUISH_SOUND */, pos, 0);
+		    // 1.21.4: Level.levelEvent dropped its leading Player parameter.
+		    world.levelEvent(1009 /* WorldEvents.FIRE_EXTINGUISH_SOUND */, pos, 0);
 		}
 		CampfireBlock.dowse(player, world, pos, state);
 		result = state.setValue(CampfireBlock.LIT, false);
@@ -59,7 +69,9 @@ public class PaxelItem extends DiggerItem {
 			: EquipmentSlot.OFFHAND);
 	    }
 	}
-	return InteractionResult.sidedSuccess(world.isClientSide);
+	// 1.21.4: InteractionResult.sidedSuccess was removed; results are symmetric
+	// now.
+	return InteractionResult.SUCCESS;
     }
 
     @Override

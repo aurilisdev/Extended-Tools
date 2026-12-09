@@ -6,12 +6,8 @@
         " /"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/tin"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/tin",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:axetin",

@@ -5,9 +5,7 @@
         "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/copper"
-        }
+        "i": "#c:ingots/copper"
     },
     "result": {
         "id": "extendedtools:headcopper",

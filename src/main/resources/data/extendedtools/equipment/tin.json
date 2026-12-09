@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [ { "texture": "tin" } ],
+    "humanoid_leggings": [ { "texture": "tin" } ]
+  }
+}

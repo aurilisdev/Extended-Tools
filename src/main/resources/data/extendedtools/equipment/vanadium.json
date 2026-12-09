@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [ { "texture": "vanadium" } ],
+    "humanoid_leggings": [ { "texture": "vanadium" } ]
+  }
+}

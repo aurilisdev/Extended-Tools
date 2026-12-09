@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "extendedtools:pickaxevanadium"
-        },
-        "D": {
-            "item": "extendedtools:shovelvanadium"
-        },
-        "U": {
-            "item": "extendedtools:axevanadium"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "extendedtools:pickaxevanadium",
+        "D": "extendedtools:shovelvanadium",
+        "U": "extendedtools:axevanadium",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxelvanadium",

@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "extendedtools:pickaxelead"
-        },
-        "D": {
-            "item": "extendedtools:shovellead"
-        },
-        "U": {
-            "item": "extendedtools:axelead"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "extendedtools:pickaxelead",
+        "D": "extendedtools:shovellead",
+        "U": "extendedtools:axelead",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxellead",

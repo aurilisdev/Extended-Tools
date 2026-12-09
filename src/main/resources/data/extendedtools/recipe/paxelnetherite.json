@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "minecraft:netherite_pickaxe"
-        },
-        "D": {
-            "item": "minecraft:netherite_shovel"
-        },
-        "U": {
-            "item": "minecraft:netherite_axe"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "minecraft:netherite_pickaxe",
+        "D": "minecraft:netherite_shovel",
+        "U": "minecraft:netherite_axe",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxelnetherite",

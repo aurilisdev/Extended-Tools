@@ -6,12 +6,8 @@
         " /"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/silver"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/silver",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:hoesilver",

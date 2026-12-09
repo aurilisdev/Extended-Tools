@@ -6,12 +6,8 @@
         " /"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/titanium"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/titanium",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:axetitanium",

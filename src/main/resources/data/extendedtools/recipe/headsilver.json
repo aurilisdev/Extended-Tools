@@ -5,9 +5,7 @@
         "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/silver"
-        }
+        "i": "#c:ingots/silver"
     },
     "result": {
         "id": "extendedtools:headsilver",

@@ -6,12 +6,8 @@
         "/"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/copper"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/copper",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:swordcopper",

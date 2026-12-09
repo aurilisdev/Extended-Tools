@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "extendedtools:pickaxesilver"
-        },
-        "D": {
-            "item": "extendedtools:shovelsilver"
-        },
-        "U": {
-            "item": "extendedtools:axesilver"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "extendedtools:pickaxesilver",
+        "D": "extendedtools:shovelsilver",
+        "U": "extendedtools:axesilver",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxelsilver",

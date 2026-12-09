@@ -1,14 +1,12 @@
 {
     "type": "minecraft:crafting_shaped",
     "pattern": [
-		"i i",
-		"iii",
-		"iii"
+        "i i",
+        "iii",
+        "iii"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/lead"
-        }
+        "i": "#c:ingots/lead"
     },
     "result": {
         "id": "extendedtools:chestlead",

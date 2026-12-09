@@ -1,14 +1,12 @@
 {
     "type": "minecraft:crafting_shaped",
     "pattern": [
-		"i i",
-		"iii",
-		"iii"
+        "i i",
+        "iii",
+        "iii"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/bronze"
-        }
+        "i": "#c:ingots/bronze"
     },
     "result": {
         "id": "extendedtools:chestbronze",

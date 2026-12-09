@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "minecraft:golden_pickaxe"
-        },
-        "D": {
-            "item": "minecraft:golden_shovel"
-        },
-        "U": {
-            "item": "minecraft:golden_axe"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "minecraft:golden_pickaxe",
+        "D": "minecraft:golden_shovel",
+        "U": "minecraft:golden_axe",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxelgold",

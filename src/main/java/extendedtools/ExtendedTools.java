@@ -1,6 +1,8 @@
 package extendedtools;
 
 import extendedtools.common.item.Tags;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
@@ -16,7 +18,9 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 public class ExtendedTools {
 
     public ExtendedTools(IEventBus bus) {
-	Registers.ARMOR_MATERIALS.register(bus);
+	// 1.21.4: the armor_material registry no longer exists (see Registers);
+	// ArmorMaterial
+	// records are constructed inline there now.
 	Registers.ITEMS.register(bus);
 	Registers.CREATIVE_TABS.register(bus);
 	Tags.init();
@@ -38,7 +42,9 @@ public class ExtendedTools {
 	public static void registerItems(BuildCreativeModeTabContentsEvent event) {
 	    if (event.getTab() == Registers.MAIN.get()) {
 		Registers.ITEMS.getEntries().forEach(reg -> {
-		    event.accept(reg.get());
+		    // 1.21.4: accept now takes an explicit TabVisibility; the single-arg overloads
+		    // were removed. PARENT_AND_SEARCH_TABS keeps the old show-all behaviour.
+		    event.accept(new ItemStack(reg.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 		});
 	    }
 	}

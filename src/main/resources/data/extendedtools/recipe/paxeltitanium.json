@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "extendedtools:pickaxetitanium"
-        },
-        "D": {
-            "item": "extendedtools:shoveltitanium"
-        },
-        "U": {
-            "item": "extendedtools:axetitanium"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "extendedtools:pickaxetitanium",
+        "D": "extendedtools:shoveltitanium",
+        "U": "extendedtools:axetitanium",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxeltitanium",

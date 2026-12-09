@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [ { "texture": "copper" } ],
+    "humanoid_leggings": [ { "texture": "copper" } ]
+  }
+}

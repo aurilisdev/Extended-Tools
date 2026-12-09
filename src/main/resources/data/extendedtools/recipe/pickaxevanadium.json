@@ -6,12 +6,8 @@
         " / "
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/vanadium"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/vanadium",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:pickaxevanadium",

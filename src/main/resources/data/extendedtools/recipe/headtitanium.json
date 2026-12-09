@@ -5,9 +5,7 @@
         "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/titanium"
-        }
+        "i": "#c:ingots/titanium"
     },
     "result": {
         "id": "extendedtools:headtitanium",

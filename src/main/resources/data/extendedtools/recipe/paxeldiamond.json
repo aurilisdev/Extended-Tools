@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "minecraft:diamond_pickaxe"
-        },
-        "D": {
-            "item": "minecraft:diamond_shovel"
-        },
-        "U": {
-            "item": "minecraft:diamond_axe"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "minecraft:diamond_pickaxe",
+        "D": "minecraft:diamond_shovel",
+        "U": "minecraft:diamond_axe",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxeldiamond",

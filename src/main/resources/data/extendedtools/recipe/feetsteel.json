@@ -5,9 +5,7 @@
         "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/steel"
-        }
+        "i": "#c:ingots/steel"
     },
     "result": {
         "id": "extendedtools:feetsteel",

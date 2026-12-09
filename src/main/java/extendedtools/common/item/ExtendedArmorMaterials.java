@@ -3,13 +3,9 @@ package extendedtools.common.item;
 import java.util.EnumMap;
 import java.util.Locale;
 
-import extendedtools.References;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorItem.Type;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorType;
 
 public enum ExtendedArmorMaterials {
 
@@ -22,29 +18,31 @@ public enum ExtendedArmorMaterials {
     SILVER(27, new int[] { 3, 5, 7, 3 }, 10, 0, 0, Tags.INGOT_SILVER, "silver"),
     TITANIUM(75, new int[] { 4, 6, 8, 4 }, 10, 2, 0, Tags.INGOT_TITANIUM, "titanium");
 
-    public final EnumMap<ArmorItem.Type, Integer> map = new EnumMap<>(ArmorItem.Type.class);
+    public final EnumMap<ArmorType, Integer> map = new EnumMap<>(ArmorType.class);
     public final int maxDamage;
     public final int enchantability;
     public final float toughness;
     public final float knockbackRes;
     public final TagKey<Item> repairIng;
-    public final ArmorMaterial.Layer layer;
 
+    // 1.21.4: ArmorMaterial.Layer no longer exists - wearable appearance is defined
+    // by an
+    // EquipmentAsset (data/extendedtools/equipment/<name>.json) referenced from the
+    // ArmorMaterial record registered in Registers.
     private ExtendedArmorMaterials(int maxDamageFactor, int[] dmgArray, int enchantability, float toughness,
 	    float knockbackResistance, TagKey<Item> repairIng, String name) {
 	maxDamage = maxDamageFactor;
-	map.put(ArmorItem.Type.HELMET, dmgArray[0]);
-	map.put(ArmorItem.Type.CHESTPLATE, dmgArray[1]);
-	map.put(ArmorItem.Type.LEGGINGS, dmgArray[2]);
-	map.put(ArmorItem.Type.BOOTS, dmgArray[3]);
+	map.put(ArmorType.HELMET, dmgArray[0]);
+	map.put(ArmorType.CHESTPLATE, dmgArray[1]);
+	map.put(ArmorType.LEGGINGS, dmgArray[2]);
+	map.put(ArmorType.BOOTS, dmgArray[3]);
 	this.enchantability = enchantability;
 	this.toughness = toughness;
 	this.knockbackRes = knockbackResistance;
 	this.repairIng = repairIng;
-	layer = new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(References.ID, name));
     }
 
-    public int getDurabilityForType(Type type) {
+    public int getDurabilityForType(ArmorType type) {
 	return type.getDurability(maxDamage);
     }
 

@@ -6,18 +6,10 @@
         " / "
     ],
     "key": {
-        "#": {
-            "item": "extendedtools:pickaxecopper"
-        },
-        "D": {
-            "item": "extendedtools:shovelcopper"
-        },
-        "U": {
-            "item": "extendedtools:axecopper"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "#": "extendedtools:pickaxecopper",
+        "D": "extendedtools:shovelcopper",
+        "U": "extendedtools:axecopper",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:paxelcopper",

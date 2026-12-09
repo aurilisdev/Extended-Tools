@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [ { "texture": "lead" } ],
+    "humanoid_leggings": [ { "texture": "lead" } ]
+  }
+}

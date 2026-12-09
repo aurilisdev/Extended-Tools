@@ -6,12 +6,8 @@
         " /"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/lead"
-        },
-        "/": {
-            "item": "minecraft:stick"
-        }
+        "i": "#c:ingots/lead",
+        "/": "minecraft:stick"
     },
     "result": {
         "id": "extendedtools:hoelead",

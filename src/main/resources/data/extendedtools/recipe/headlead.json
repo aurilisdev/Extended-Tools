@@ -5,9 +5,7 @@
         "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/lead"
-        }
+        "i": "#c:ingots/lead"
     },
     "result": {
         "id": "extendedtools:headlead",

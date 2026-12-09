@@ -5,9 +5,7 @@
         "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/bronze"
-        }
+        "i": "#c:ingots/bronze"
     },
     "result": {
         "id": "extendedtools:feetbronze",

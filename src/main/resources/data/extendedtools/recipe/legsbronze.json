@@ -1,14 +1,12 @@
 {
     "type": "minecraft:crafting_shaped",
     "pattern": [
-		"iii",
-		"i i",
-		"i i"
+        "iii",
+        "i i",
+        "i i"
     ],
     "key": {
-        "i": {
-            "tag": "c:ingots/bronze"
-        }
+        "i": "#c:ingots/bronze"
     },
     "result": {
         "id": "extendedtools:legsbronze",
