@@ -8,7 +8,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
@@ -19,19 +19,24 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 
-public class PaxelItem extends DiggerItem {
+public class PaxelItem extends Item {
 
-    // 1.21.4: DiggerItem applies its ToolMaterial's durability unconditionally
-    // inside the
-    // constructor chain, so the old "2x durability" behaviour is preserved by
-    // handing the
-    // super-constructor a copy of the material with doubled durability instead of
-    // setting
-    // Properties.durability beforehand (which would be overwritten).
+    // 1.21.5: DiggerItem is deleted, so the paxel becomes a plain Item built from
+    // ToolMaterial.applyToolProperties - exactly what DiggerItem's constructor
+    // delegated to on 1.21.4. Two behaviour-preserving details:
+    // * the "2x durability" trick still applies (see below), and
+    // * DiggerItem.postHurtEnemy used to deal 2 damage to MAINHAND on every hit;
+    // in 1.21.5 that moved into the Weapon data component
+    // (Weapon.itemDamagePerAttack == 2), which applyToolProperties now sets for
+    // us, so it must NOT be re-implemented here.
+    // The trailing 0.0F is the new "disable blocking for N seconds" parameter; 0
+    // keeps the paxel from gaining the axe-only shield-disable behaviour, and
+    // matches Electrodynamics' ItemElectricDrill, which passes a mod-defined block
+    // tag the same way.
     public PaxelItem(ToolMaterial tier, float attackDamageModifier, float attackSpeedModifier, Properties prop) {
 	super(new ToolMaterial(tier.incorrectBlocksForDrops(), tier.durability() * 2, tier.speed(),
-		tier.attackDamageBonus(), tier.enchantmentValue(), tier.repairItems()), Tags.PAXEL_BLOCKS,
-		attackDamageModifier, attackSpeedModifier, prop);
+		tier.attackDamageBonus(), tier.enchantmentValue(), tier.repairItems())
+		.applyToolProperties(prop, Tags.PAXEL_BLOCKS, attackDamageModifier, attackSpeedModifier, 0.0F));
     }
 
     @Override
@@ -74,10 +79,15 @@ public class PaxelItem extends DiggerItem {
 	return InteractionResult.SUCCESS;
     }
 
+    // 1.21.5: NeoForge dropped the whole *_DIG ability family (PICKAXE_DIG,
+    // AXE_DIG, SHOVEL_DIG, HOE_DIG, ...) along with DEFAULT_PICKAXE_ACTIONS and
+    // DEFAULT_SWORD_ACTIONS - mining speed is now a Tool data component, not an
+    // item ability. Nothing can request those abilities any more, so leaving the
+    // pickaxe term out changes nothing observable; the axe and shovel sets still
+    // exist and cover strip/scrape/wax-off and flatten/douse.
     @Override
     public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
-	return ItemAbilities.DEFAULT_PICKAXE_ACTIONS.contains(itemAbility)
-		|| ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility)
+	return ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility)
 		|| ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility);
     }
 }

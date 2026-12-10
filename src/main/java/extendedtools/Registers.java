@@ -14,15 +14,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -78,17 +75,22 @@ public class Registers {
 		// constructors apply TOOL component, durability, enchantability and attributes
 		// from
 		// the ToolMaterial themselves, with the exact same arithmetic as 1.21.1.
+		// 1.21.5: AxeItem/HoeItem/ShovelItem survive with identical constructors, but
+		// PickaxeItem, SwordItem and DiggerItem are deleted - those two cases become a
+		// plain Item whose Properties carry the tool behaviour (see PaxelItem for the
+		// hand-built form). Same numbers as before, so attack damage and speed are
+		// unchanged.
 		ITEMS.register(type + tier.tag(), id -> switch (type) {
 		case "axe" -> new AxeItem(tier.material(), 6.0F, -3.1F + tier.getAttackSpeedOffset(),
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
 		case "hoe" -> new HoeItem(tier.material(), -2.0F, -1.0F + tier.getAttackSpeedOffset(),
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
-		case "pickaxe" -> new PickaxeItem(tier.material(), 1.0F, -2.8F + tier.getAttackSpeedOffset(),
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
+		case "pickaxe" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
+			.pickaxe(tier.material(), 1.0F, -2.8F + tier.getAttackSpeedOffset()));
 		case "shovel" -> new ShovelItem(tier.material(), 1.5F, -3.0F + tier.getAttackSpeedOffset(),
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
-		case "sword" -> new SwordItem(tier.material(), 3.0F, -2.4F + tier.getAttackSpeedOffset(),
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
+		case "sword" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
+			.sword(tier.material(), 3.0F, -2.4F + tier.getAttackSpeedOffset()));
 		case "paxel" -> new PaxelItem(tier.material(), 7.0F, -3.5F + tier.getAttackSpeedOffset(),
 			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
 		default -> throw new IllegalStateException("Unexpected type " + type);
@@ -113,14 +115,19 @@ public class Registers {
 		if (type == ArmorType.BODY) {
 		    continue;
 		}
-		// humanoidProperties() inside the ArmorItem constructor derives per-slot
-		// durability,
-		// equippable component and repair tag from the material record, replacing the
-		// old
-		// manual .durability(material.getDurabilityForType(type)) call.
+		// 1.21.5: ArmorItem is deleted outright - armour became data rather than a
+		// class
+		// hierarchy. Properties.humanoidArmor(material, type) is what vanilla itself
+		// now
+		// calls for every piece, and it does exactly what 1.21.4's ArmorItem
+		// constructor
+		// did via ArmorMaterial.humanoidProperties: per-slot durability, attributes,
+		// enchantability, the Equippable component (slot, equip sound, asset id) and
+		// the
+		// repair tag. Same material and type arguments as before.
 		ITEMS.register(ARMOR_MAP.get(type.getName()) + material.getName(),
-			id -> new ArmorItem(armorMaterial(material), type,
-				new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1)));
+			id -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1)
+				.humanoidArmor(armorMaterial(material), type)));
 	    }
 	}
 
