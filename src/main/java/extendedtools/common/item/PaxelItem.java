@@ -57,7 +57,7 @@ public class PaxelItem extends Item {
 		world.playSound(player, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1.0F, 1.0F);
 		result = foundResult;
 	    } else if (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT) == Boolean.TRUE) {
-		if (!world.isClientSide) {
+		if (!world.isClientSide()) {
 		    // 1.21.4: Level.levelEvent dropped its leading Player parameter.
 		    world.levelEvent(1009 /* WorldEvents.FIRE_EXTINGUISH_SOUND */, pos, 0);
 		}
@@ -67,7 +67,7 @@ public class PaxelItem extends Item {
 	}
 	if (result == null)
 	    return InteractionResult.PASS;
-	if (!world.isClientSide) {
+	if (!world.isClientSide()) {
 	    world.setBlock(pos, result, Block.UPDATE_ALL);
 	    if (player != null) {
 		stack.hurtAndBreak(1, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND

@@ -8,11 +8,11 @@ import java.util.Map;
 import extendedtools.common.item.ExtendedArmorMaterials;
 import extendedtools.common.item.ExtendedItemTier;
 import extendedtools.common.item.PaxelItem;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -69,7 +69,7 @@ public class Registers {
 	for (String type : TYPES) {
 	    for (ExtendedItemTier tier : ExtendedItemTier.values()) {
 		// 1.21.4 §1: Item.Properties needs the registration id set before construction;
-		// the id-aware register(String, Function<ResourceLocation,...>) overload
+		// the id-aware register(String, Function<Identifier,...>) overload
 		// supplies it.
 		// The old createAttributes(...)/durability(...) calls are gone: the item
 		// constructors apply TOOL component, durability, enchantability and attributes
@@ -141,7 +141,7 @@ public class Registers {
 	return new ArmorMaterial(material.maxDamage, material.map, material.enchantability,
 		SoundEvents.ARMOR_EQUIP_IRON, material.toughness, material.knockbackRes, material.repairIng,
 		ResourceKey.create(EquipmentAssets.ROOT_ID,
-			ResourceLocation.fromNamespaceAndPath(References.ID, material.getName())));
+			Identifier.fromNamespaceAndPath(References.ID, material.getName())));
     }
 
     private static Map<String, ToolMaterial> buildVanillaPaxelTiers() {

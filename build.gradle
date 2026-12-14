@@ -113,8 +113,8 @@ configurations {
 
 
 dependencies {
-    implementation "voltaic:Voltaic:1.21.8-1.2.4"
-    implementation "electrodynamics:Electrodynamics:1.21.8-1.1.1"
+    implementation "voltaic:Voltaic:1.21.11-1.2.4"
+    implementation "electrodynamics:Electrodynamics:1.21.11-1.1.1"
 
 
     implementation libs.neo.neoforge
@@ -159,9 +159,8 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
-artifacts {
-    archives sourcesJar
-    archives deobfJar
+tasks.named('assemble') {
+    dependsOn sourcesJar, deobfJar
 }
 
 publishing {
@@ -172,7 +171,7 @@ publishing {
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url = "file://${project.projectDir}/repo"
         }
     }
 }

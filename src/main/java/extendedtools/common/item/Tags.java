@@ -1,6 +1,6 @@
 package extendedtools.common.item;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -18,14 +18,14 @@ public class Tags {
     public static final TagKey<Item> INGOT_VANADIUM = forgeTag("ingots/vanadium");
 
     public static final TagKey<Block> PAXEL_BLOCKS = BlockTags
-	    .create(ResourceLocation.fromNamespaceAndPath("c", "paxelblocks"));
+	    .create(Identifier.fromNamespaceAndPath("c", "paxelblocks"));
 
     public static void init() {
 
     }
 
     private static TagKey<Item> forgeTag(String name) {
-	return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));
+	return ItemTags.create(Identifier.fromNamespaceAndPath("c", name));
     }
 
 }
