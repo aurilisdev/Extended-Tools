@@ -1,5 +1,7 @@
 package extendedtools.common.item;
 
+import org.jspecify.annotations.NonNull;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -9,6 +11,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
@@ -40,7 +43,8 @@ public class PaxelItem extends Item {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    @NonNull
+    public InteractionResult useOn(@NonNull UseOnContext context) {
 	Level world = context.getLevel();
 	BlockPos pos = context.getClickedPos();
 	Player player = context.getPlayer();
@@ -85,8 +89,11 @@ public class PaxelItem extends Item {
     // item ability. Nothing can request those abilities any more, so leaving the
     // pickaxe term out changes nothing observable; the axe and shovel sets still
     // exist and cover strip/scrape/wax-off and flatten/douse.
+    // MC 26.1: IItemExtension#canPerformAction now receives an ItemInstance (the
+    // pre-consumption stack abstraction); the body only queries the ability, same
+    // substitution as Electrodynamics' ItemElectricChainsaw.
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
+    public boolean canPerformAction(@NonNull ItemInstance stack, @NonNull ItemAbility itemAbility) {
 	return ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility)
 		|| ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility);
     }
