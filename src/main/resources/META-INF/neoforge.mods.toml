@@ -15,7 +15,7 @@ displayName="${mod_name}" #mandatory
 
 displayURL="https://github.com/aurilisdev/Extended-Tools" #optional
 
-logoFile="extendedtools.png" #optional
+iconFile="extendedtools.png" #optional
 
 credits="Thanks to all contributors" #optional
 
