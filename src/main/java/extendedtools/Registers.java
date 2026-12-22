@@ -14,12 +14,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Util;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -75,20 +72,20 @@ public class Registers {
 		// constructors apply TOOL component, durability, enchantability and attributes
 		// from
 		// the ToolMaterial themselves, with the exact same arithmetic as 1.21.1.
-		// 1.21.5: AxeItem/HoeItem/ShovelItem survive with identical constructors, but
-		// PickaxeItem, SwordItem and DiggerItem are deleted - those two cases become a
-		// plain Item whose Properties carry the tool behaviour (see PaxelItem for the
-		// hand-built form). Same numbers as before, so attack damage and speed are
-		// unchanged.
+		// 26.3: ALL of AxeItem/HoeItem/ShovelItem/PickaxeItem/SwordItem/DiggerItem are gone -
+		// every tool is now a plain Item whose Properties carry the tool behaviour via
+		// .axe()/.hoe()/.shovel()/.pickaxe()/.sword() (see PaxelItem for the hand-built
+		// paxel form). Same numbers as before, so attack damage and speed are unchanged;
+		// the Properties builders also attach the vanilla BLOCK_TRANSFORMER component.
 		ITEMS.register(type + tier.tag(), id -> switch (type) {
-		case "axe" -> new AxeItem(tier.material(), 6.0F, -3.1F + tier.getAttackSpeedOffset(),
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
-		case "hoe" -> new HoeItem(tier.material(), -2.0F, -1.0F + tier.getAttackSpeedOffset(),
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
+		case "axe" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
+			.axe(tier.material(), 6.0F, -3.1F + tier.getAttackSpeedOffset()));
+		case "hoe" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
+			.hoe(tier.material(), -2.0F, -1.0F + tier.getAttackSpeedOffset()));
 		case "pickaxe" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
 			.pickaxe(tier.material(), 1.0F, -2.8F + tier.getAttackSpeedOffset()));
-		case "shovel" -> new ShovelItem(tier.material(), 1.5F, -3.0F + tier.getAttackSpeedOffset(),
-			new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)));
+		case "shovel" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
+			.shovel(tier.material(), 1.5F, -3.0F + tier.getAttackSpeedOffset()));
 		case "sword" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
 			.sword(tier.material(), 3.0F, -2.4F + tier.getAttackSpeedOffset()));
 		case "paxel" -> new PaxelItem(tier.material(), 7.0F, -3.5F + tier.getAttackSpeedOffset(),

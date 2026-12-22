@@ -4,8 +4,10 @@ import org.jspecify.annotations.NonNull;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.BlockTransformer;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -14,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -42,6 +45,17 @@ public class PaxelItem extends Item {
 		.applyToolProperties(prop, Tags.PAXEL_BLOCKS, attackDamageModifier, attackSpeedModifier, 0.0F));
     }
 
+    // 26.3: strip/scrape/wax-off and flatten are no longer ItemAbility-based
+    // (ItemAbilities.AXE_STRIP / SHOVEL_FLATTEN are gone) - they are data-driven
+    // BlockTransformers on the new block_transformer registry (vanilla entries
+    // minecraft:axe and minecraft:shovel). Neo added an overload of
+    // BlockTransformer#transformBlock(UseOnContext, Holder) that explicitly exists
+    // for multitools: it runs the given transformer's data without requiring the
+    // held stack to carry that transformer as its BLOCK_TRANSFORMER component.
+    // Each successful transform applies sound, particles, loot, durability
+    // (itemDamagePerUse defaults to 1 on non-stackables - same as the old manual
+    // hurtAndBreak(1)), setBlock and the game event itself, so no post-processing
+    // is needed here any more.
     @Override
     @NonNull
     public InteractionResult useOn(@NonNull UseOnContext context) {
@@ -50,51 +64,54 @@ public class PaxelItem extends Item {
 	Player player = context.getPlayer();
 	ItemStack stack = context.getItemInHand();
 	BlockState state = world.getBlockState(pos);
-	BlockState result = state.getToolModifiedState(context, ItemAbilities.AXE_STRIP, false);
-	if (result != null) {
-	    world.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
-	} else {
-	    if (context.getClickedFace() == Direction.DOWN)
-		return InteractionResult.PASS;
-	    BlockState foundResult = state.getToolModifiedState(context, ItemAbilities.SHOVEL_FLATTEN, false);
-	    if (foundResult != null && world.isEmptyBlock(pos.above())) {
-		world.playSound(player, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1.0F, 1.0F);
-		result = foundResult;
-	    } else if (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT) == Boolean.TRUE) {
-		if (!world.isClientSide()) {
-		    // 1.21.4: Level.levelEvent dropped its leading Player parameter.
-		    world.levelEvent(1009 /* WorldEvents.FIRE_EXTINGUISH_SOUND */, pos, 0);
-		}
-		CampfireBlock.dowse(player, world, pos, state);
-		result = state.setValue(CampfireBlock.LIT, false);
-	    }
-	}
-	if (result == null)
+
+	HolderLookup.Provider registries = world.registryAccess();
+
+	InteractionResult stripped = registries.lookupOrThrow(Registries.BLOCK_TRANSFORMER)
+		.getOrThrow(BlockTransformers.AXE).value().transformBlock(context, null);
+	if (stripped instanceof InteractionResult.Success)
+	    return stripped;
+
+	if (context.getClickedFace() == Direction.DOWN)
 	    return InteractionResult.PASS;
-	if (!world.isClientSide()) {
-	    world.setBlock(pos, result, Block.UPDATE_ALL);
-	    if (player != null) {
-		stack.hurtAndBreak(1, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND
-			: EquipmentSlot.OFFHAND);
+
+	InteractionResult flattened = registries.lookupOrThrow(Registries.BLOCK_TRANSFORMER)
+		.getOrThrow(BlockTransformers.SHOVEL).value().transformBlock(context, null);
+	if (flattened instanceof InteractionResult.Success)
+	    return flattened;
+
+	if (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT) == Boolean.TRUE) {
+	    if (!world.isClientSide()) {
+		// 1.21.4: Level.levelEvent dropped its leading Player parameter.
+		world.levelEvent(1009 /* WorldEvents.FIRE_EXTINGUISH_SOUND */, pos, 0);
 	    }
+	    // 26.3: CampfireBlock.dowse was renamed to douse (US spelling).
+	    CampfireBlock.douse(player, world, pos, state);
+	    if (!world.isClientSide()) {
+		world.setBlock(pos, state.setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
+		if (player != null) {
+		    stack.hurtAndBreak(1, player,
+			    context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND
+				    : EquipmentSlot.OFFHAND);
+		}
+	    }
+	    // 26.3: InteractionResult.sidedSuccess was removed; results are symmetric now.
+	    return InteractionResult.SUCCESS;
 	}
-	// 1.21.4: InteractionResult.sidedSuccess was removed; results are symmetric
-	// now.
-	return InteractionResult.SUCCESS;
+
+	return InteractionResult.PASS;
     }
 
-    // 1.21.5: NeoForge dropped the whole *_DIG ability family (PICKAXE_DIG,
-    // AXE_DIG, SHOVEL_DIG, HOE_DIG, ...) along with DEFAULT_PICKAXE_ACTIONS and
-    // DEFAULT_SWORD_ACTIONS - mining speed is now a Tool data component, not an
-    // item ability. Nothing can request those abilities any more, so leaving the
-    // pickaxe term out changes nothing observable; the axe and shovel sets still
-    // exist and cover strip/scrape/wax-off and flatten/douse.
-    // MC 26.1: IItemExtension#canPerformAction now receives an ItemInstance (the
-    // pre-consumption stack abstraction); the body only queries the ability, same
-    // substitution as Electrodynamics' ItemElectricChainsaw.
+    // 26.3: DEFAULT_AXE_ACTIONS / DEFAULT_SHOVEL_ACTIONS are gone - their former
+    // contents moved into the data-driven BlockTransformers handled by useOn above,
+    // and the old *_DIG family was briefly removed before returning. The abilities
+    // a paxel can still be asked about are the revived axe/shovel dig gates and
+    // campfire dousing; this mirrors Electrodynamics' ItemElectricChainsaw, which
+    // gates on AXE_DIG plus the shear set.
     @Override
     public boolean canPerformAction(@NonNull ItemInstance stack, @NonNull ItemAbility itemAbility) {
-	return ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility)
-		|| ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility);
+	return itemAbility == ItemAbilities.AXE_DIG || itemAbility == ItemAbilities.SHOVEL_DIG
+		|| itemAbility == ItemAbilities.SHOVEL_DOUSE;
     }
+
 }
