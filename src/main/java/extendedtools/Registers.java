@@ -72,10 +72,12 @@ public class Registers {
 		// constructors apply TOOL component, durability, enchantability and attributes
 		// from
 		// the ToolMaterial themselves, with the exact same arithmetic as 1.21.1.
-		// 26.3: ALL of AxeItem/HoeItem/ShovelItem/PickaxeItem/SwordItem/DiggerItem are gone -
+		// 26.3: ALL of AxeItem/HoeItem/ShovelItem/PickaxeItem/SwordItem/DiggerItem are
+		// gone -
 		// every tool is now a plain Item whose Properties carry the tool behaviour via
 		// .axe()/.hoe()/.shovel()/.pickaxe()/.sword() (see PaxelItem for the hand-built
-		// paxel form). Same numbers as before, so attack damage and speed are unchanged;
+		// paxel form). Same numbers as before, so attack damage and speed are
+		// unchanged;
 		// the Properties builders also attach the vanilla BLOCK_TRANSFORMER component.
 		ITEMS.register(type + tier.tag(), id -> switch (type) {
 		case "axe" -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
